@@ -24,13 +24,11 @@ function RecipeCard({
   const navigate = useNavigate();
   return (
     <div className="recipe-card">
-      {recipe.image_path && (
-        <img
-          src={getImageUrl(recipe)}
-          alt={recipe.name}
-          className="recipe-image"
-        />
-      )}
+      <img
+        src={recipe.image_path ? getImageUrl(recipe) : "/default-recipe.png"}
+        alt={recipe.name}
+        className="recipe-image"
+      />
 
       <div className="recipe-info">
         <h2>{recipe.name}</h2>
